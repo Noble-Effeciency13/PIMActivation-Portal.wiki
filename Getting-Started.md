@@ -43,6 +43,16 @@ If you are a guest in another directory, use the **tenant switcher** in the head
 
 Once you have a combination of roles you activate often, save it as a profile from the activation panel. Profiles persist in the browser's IndexedDB and survive restarts. See [[Activation Profiles|Activation-Profiles]] for details.
 
+## Install it on your phone or desktop (optional)
+
+The portal is a Progressive Web App. Once you've signed in once and confirmed it works in your tenant, you can install it for an app-like launch:
+
+- **Desktop (Chrome / Edge):** click the **Install app** icon in the address bar, or browser menu → **Install PIMActivation Portal**.
+- **Android (Chrome):** menu → **Install app** / **Add to Home screen**.
+- **iOS / iPadOS (Safari):** Share sheet → **Add to Home Screen**.
+
+It launches in its own window with its own icon. There's no offline mode — it's the same portal, just without the browser chrome.
+
 ## Want to run your own copy?
 
 See [[Self-Hosted Deployment|Self-Hosted-Deployment]].

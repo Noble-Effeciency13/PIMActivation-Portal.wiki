@@ -85,6 +85,18 @@ The Settings modal exposes feature flags persisted to `localStorage`:
 - Tenant-scoped profiles
 - UI toggles (theme switcher in header, show inactive policies, persisted section state)
 
+## Installable as a PWA
+
+The portal ships a Web App Manifest (`Portal/manifest.json`) with `display: standalone`, maskable 192 / 512 icons, a theme-color, and the `apple-mobile-web-app-*` meta tags Safari needs.
+
+In practice that means:
+
+- **Desktop (Chrome / Edge)** — click the **Install app** icon in the address bar, or browser menu → **Install PIMActivation Portal**. It launches in its own window with its own icon, no browser chrome.
+- **Android (Chrome)** — menu → **Install app** / **Add to Home screen**.
+- **iOS / iPadOS (Safari)** — Share sheet → **Add to Home Screen**. Tapping the home-screen icon launches the portal full-screen with the title "PIM".
+
+There is **no service worker**, so the portal does not function offline — installing it is purely about an app-like launch and window chrome. You still need a network connection to talk to Microsoft Graph and ARM.
+
 ## Help and in-app guide
 
 The Help dropdown in the header surfaces an in-app guide, FAQ, "how it works" overview, and a direct link to GitHub Issues.

@@ -24,11 +24,15 @@ No. The Content Security Policy enforces this — the only network destinations 
 
 ### Can I use it on mobile?
 
-Yes. The portal is responsive and works in mobile Safari, mobile Chrome, mobile Edge, and Firefox for Android. Some MFA / Conditional Access flows are easier on desktop, but bulk activation works fine on a phone.
+Yes — and you can install it. The portal is responsive across mobile Safari, mobile Chrome, mobile Edge, and Firefox for Android. On iOS / iPadOS, use Safari's Share sheet → **Add to Home Screen** to install it as a PWA. On Android, Chrome offers **Install app** / **Add to Home screen** from the menu. Either way it launches in its own window with its own icon and no browser chrome. Some MFA / Conditional Access flows are easier on desktop, but bulk activation works fine on a phone.
+
+### Can I install it on desktop too?
+
+Yes. In Chrome or Edge, click the **Install app** icon in the address bar (or browser menu → **Install PIMActivation Portal**). It launches in a standalone window with its own icon — the same portal, just without browser chrome.
 
 ### Can it run offline?
 
-No. Every privileged call goes to Microsoft. The portal needs a network connection to do anything useful.
+No. The portal is installable as a PWA, but it does not ship a service worker — every privileged call goes to Microsoft Graph or ARM, so a network connection is required even from the installed app.
 
 ### Can I activate roles in a tenant where I'm a guest?
 
