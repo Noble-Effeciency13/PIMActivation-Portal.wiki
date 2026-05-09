@@ -40,13 +40,17 @@ Yes. Use the **tenant switcher** in the header to switch directories. Your eligi
 
 ### My organization requires admin consent. What now?
 
-An administrator can pre-consent the application using the standard `/adminconsent` endpoint:
+An administrator in **your** tenant can pre-consent the application using the standard `/adminconsent` endpoint. The tenant in the URL is the consenting tenant (yours), not the publisher's:
 
 ```text
-https://login.microsoftonline.com/<your-tenant>/adminconsent?client_id=<portal-app-id>
+https://login.microsoftonline.com/<your-tenant-id-or-domain>/adminconsent?client_id=<portal-app-id>
 ```
 
-For the managed portal, the application ID is the multi-tenant app published to `portal.pimactivation.com`. For self-hosted deployments, use the `adminConsentUrl` output emitted by the Bicep deployment.
+For the managed portal at `portal.pimactivation.com`, the client ID is `d3e13acf-c60d-46b4-b8e7-c077a7bf532a`. A ready-to-click URL that lets the admin pick the directory at sign-in:
+
+<https://login.microsoftonline.com/organizations/adminconsent?client_id=d3e13acf-c60d-46b4-b8e7-c077a7bf532a>
+
+For self-hosted deployments, use the `adminConsentUrl` output emitted by the Bicep deployment (it already contains your client ID and tenant ID).
 
 ### Why does it sometimes ask me to sign in again mid-operation?
 

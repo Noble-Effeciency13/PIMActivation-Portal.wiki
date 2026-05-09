@@ -10,7 +10,7 @@ Go to **<https://portal.pimactivation.com>**. The portal is a multi-tenant Azure
 
 1. Click **Sign in**. MSAL.js redirects you to `login.microsoftonline.com` to authenticate.
 2. On first sign-in, you will see a **single Microsoft consent prompt** for the delegated permissions listed in [[Permissions Reference|Permissions-Reference]].
-3. If your tenant requires admin consent, an administrator can pre-consent the application using the standard `/adminconsent` endpoint. The self-hosted Bicep template emits an `adminConsentUrl` you can use directly.
+3. If your tenant requires admin consent, an administrator in **your** tenant can pre-consent the application using the standard `/adminconsent` endpoint. For the managed portal, send your admin to <https://login.microsoftonline.com/organizations/adminconsent?client_id=d3e13acf-c60d-46b4-b8e7-c077a7bf532a> — they'll be asked to sign in to the directory they want to consent in. The self-hosted Bicep template emits an `adminConsentUrl` you can use directly.
 4. After consent, the portal fetches your eligible and active roles directly from Microsoft Graph and Azure Resource Manager. Entra and Group roles render first; Azure Resource roles arrive shortly after.
 
 ## What you should see
