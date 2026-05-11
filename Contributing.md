@@ -1,5 +1,3 @@
-# Contributing
-
 This is the long-form contributor guide. The short version lives in [`CONTRIBUTING.md`](https://github.com/Noble-Effeciency13/PIMActivation-Portal/blob/main/CONTRIBUTING.md).
 
 ## Project ground rules
