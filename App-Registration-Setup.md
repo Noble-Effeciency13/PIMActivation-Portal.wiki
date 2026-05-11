@@ -1,5 +1,3 @@
-# App Registration Setup
-
 The portal needs a Microsoft Entra ID **single-page application** registration in your tenant. This page covers creating it manually so you can supply its application (client) ID to the [self-hosted deployment](Self-Hosted-Deployment.md).
 
 If you only want to use the managed portal at <https://portal.pimactivation.com>, you do **not** need to create your own app registration — the multi-tenant managed app handles consent for you.
