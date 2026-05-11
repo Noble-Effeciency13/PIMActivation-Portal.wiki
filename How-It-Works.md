@@ -1,5 +1,3 @@
-# How It Works
-
 The PIMActivation Portal is a single-page application. It has no backend, no proxy, and no server-side session. Everything runs in your browser — including authentication, policy resolution, the batch engine, and progressive rendering. This page walks through the architecture from boot to bulk activation.
 
 ## Top-level layout
