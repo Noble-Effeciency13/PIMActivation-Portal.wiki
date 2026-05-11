@@ -1,5 +1,3 @@
-# Getting Started
-
 This is the first public release of the PIMActivation Portal. The fastest way to try it is the managed deployment.
 
 ## Open the managed portal
