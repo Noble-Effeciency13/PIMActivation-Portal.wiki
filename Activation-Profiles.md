@@ -1,5 +1,3 @@
-# Activation Profiles
-
 Activation profiles are saved role sets that you can re-activate with a single click. They live in your browser's IndexedDB and survive across sessions on the same browser profile.
 
 ## Why profiles?
