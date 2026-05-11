@@ -1,5 +1,3 @@
-# Security and Privacy
-
 The PIMActivation Portal is built around two non-negotiables:
 
 1. **No backend.** Every privileged call goes from your browser directly to Microsoft Graph or Azure Resource Manager.
