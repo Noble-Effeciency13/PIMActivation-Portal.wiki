@@ -1,5 +1,3 @@
-# Features
-
 Long-form feature reference for the first public release. For a quick overview, see the [README](https://github.com/Noble-Effeciency13/PIMActivation-Portal/blob/main/README.md#features).
 
 ## Bulk activation across three PIM planes
