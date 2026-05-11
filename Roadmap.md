@@ -1,12 +1,9 @@
-# Roadmap
-
 This is the first public release of the PIMActivation Portal. Everything below is forward-looking and subject to change. Have an opinion? [Open a discussion](https://github.com/Noble-Effeciency13/PIMActivation-Portal/discussions) or a [feature request](https://github.com/Noble-Effeciency13/PIMActivation-Portal/issues/new?template=feature_request.yml).
 
 ## Near-term (next minor releases)
 
 - **Activation history from the Entra audit log.** Surface a longer-lived activation history backed by `directoryAudits` and ARM activity logs, complementing today's in-session activity drawer.
 - **Per-role notes inside profiles.** Optional free-text per role within a saved profile so you can document why you keep a particular combination together.
-- **Profile import / export.** JSON download / upload so teammates can share a curated set of profiles without recreating them.
 - **Approval-state polling.** Optional background polling for **Pending** roles so you don't have to refresh manually.
 
 ## Mid-term
