@@ -1,5 +1,3 @@
-# Permissions Reference
-
 Every API call the portal makes uses **delegated** permissions — that is, the signed-in user's permissions, not application permissions. There are no client secrets, no service principal credentials, and no app-only permissions anywhere in the codebase or in deployed resources.
 
 ## Scopes requested at sign-in
