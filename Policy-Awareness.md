@@ -1,5 +1,3 @@
-# Policy Awareness
-
 PIM activation is governed by per-role policies in Microsoft Entra. The portal reads those policies, surfaces them in the UI as a per-role matrix, enforces them client-side at submit, and steps up authentication when a role requires a Conditional Access auth context.
 
 ## What the matrix shows
