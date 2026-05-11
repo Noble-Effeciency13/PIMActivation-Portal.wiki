@@ -1,5 +1,3 @@
-# FAQ
-
 Frequently asked questions about the first public release.
 
 ## General
