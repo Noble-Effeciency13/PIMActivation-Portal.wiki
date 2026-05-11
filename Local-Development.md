@@ -1,5 +1,3 @@
-# Local Development
-
 `Portal/` is a static SPA. Any HTTP server that can serve static files works. Below is the simplest path to a working dev loop.
 
 ## Prerequisites
