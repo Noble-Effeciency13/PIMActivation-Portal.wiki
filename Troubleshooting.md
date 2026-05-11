@@ -1,5 +1,3 @@
-# Troubleshooting
-
 Common issues for the first public release. If your problem isn't here, check the [FAQ](FAQ.md), search [open issues](https://github.com/Noble-Effeciency13/PIMActivation-Portal/issues), or [file a bug report](https://github.com/Noble-Effeciency13/PIMActivation-Portal/issues/new?template=bug_report.yml).
 
 > **Two flavours, one codebase.** The managed portal at <https://portal.pimactivation.com> and any self-hosted instance run identical code. The differences are which app registration backs them and how it was consented. Sections below call out which scenario applies when it matters; everything unmarked applies to both.
