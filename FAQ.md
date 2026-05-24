@@ -58,11 +58,13 @@ That is the Conditional Access auth-context step-up flow. A role's policy requir
 
 ### Where are profiles stored?
 
-In your browser's IndexedDB. They survive across sessions on the same browser profile, but they are not synchronized across devices and they don't leave the browser.
+In your browser's IndexedDB. They survive across sessions on the same browser profile and they don't leave the browser unless you explicitly export them. See [[Activation Profiles → Importing and exporting|Activation-Profiles#importing-and-exporting]] to move them between browsers, devices, or teammates.
 
 ### Can I share a profile with a teammate?
 
-Not in the first release — there is no built-in import / export. It's on the [Roadmap](Roadmap.md). For now, ask your teammate to recreate the profile in their own browser.
+Yes. Open the **Profiles** modal and click **Export** in the footer to download a JSON file containing your profiles, then have your teammate click **Import** in the same modal. Tenant scoping is preserved on import. The JSON file contains only the profile metadata — names, role uids, defaults, and tenant scope. It contains no tokens or claims.
+
+Note that role uids are tenant-specific: a teammate importing your file in a different tenant will see the profile but its roles will appear as unavailable.
 
 ### Why don't I see profiles I created in another tenant?
 
@@ -91,9 +93,8 @@ Yes. Each deployment is bound to its own app registration. Just create a separat
 ### What's *not* in the first release?
 
 - Activation history sourced from the Entra audit log surface (only in-session activity history is shown today)
-- Profile import / export
 - Polling for approval-required role state changes (you must refresh manually)
-- Cross-device profile sync (profiles are per-browser-profile)
+- Cross-device profile sync (profiles are per-browser-profile; use JSON import / export to move them)
 - Localization / right-to-left layouts
 - Built-in scheduling beyond a future start time
 

@@ -29,6 +29,23 @@ This is most useful in guest scenarios where you have eligibilities in multiple 
 
 From the **Profiles** menu, choose **Manage profiles** to rename, edit defaults, change role membership, or delete profiles.
 
+## Importing and exporting
+
+Profiles are stored in your browser only, but you can move them around with JSON import / export. The buttons live in the **Profiles** modal footer.
+
+- **Export.** Click **Export** to download a JSON file (`pim-activation-profiles-YYYY-MM-DD-HHMM.json`) containing every profile in this browser. Each entry includes the profile's name, role uids, defaults (justification, ticket, duration), and tenant scope when set. It does **not** include any tokens or claims.
+- **Import.** Click **Import** and pick a previously exported JSON file. Existing profiles are preserved; imported profiles are added alongside them with fresh internal IDs. Names are not de-duplicated — if a name already exists, you'll end up with two profiles sharing it. Rename or delete from **Manage profiles** afterwards if needed.
+- **Tenant scoping is preserved.** A profile exported with a tenant scope re-imports with the same `tenantId`, so it only appears when you're signed in to the matching tenant.
+- **Stale roles are kept.** If an imported profile references a role uid you no longer have — typically because you imported it into a different tenant — the portal silently drops the missing roles when the profile loads (same behaviour as locally-edited profiles). Activating such a profile shows a *"… role(s) are no longer eligible and were skipped"* warning.
+
+Use cases:
+
+- Move profiles to a new browser, browser profile, or machine.
+- Share a curated set of profiles with a teammate by sending them the JSON file.
+- Keep a personal backup of your profile collection outside the browser.
+
+The JSON file is just data — nothing in it can sign in on its own. Treat it like a config file: don't post it publicly if your profile names or role uids reveal sensitive context, but it is not credential material.
+
 ## Storage details
 
 Profiles are stored in IndexedDB under a single object store. Each record carries:
@@ -44,7 +61,7 @@ Profiles are stored in IndexedDB under a single object store. Each record carrie
 | `durationHours`, `durationMins` | Optional default duration |
 | `createdAt`, `lastUsedAt` | Timestamps |
 
-Nothing in a profile leaves your browser. Profiles are not synchronized across devices or browser profiles.
+Nothing in a profile leaves your browser unless you explicitly export it. Profiles are not synchronized across devices or browser profiles automatically — use [Import / export](#importing-and-exporting) to move them.
 
 ## What if a role disappears?
 
@@ -52,5 +69,5 @@ If you delete an eligibility, change tenants, or are removed from a PIM group, t
 
 ## Limits
 
-- Profiles are per-browser-profile. Use a different browser, a different machine, or private browsing and you start with an empty list.
+- Profiles are per-browser-profile by default. Use [Import / export](#importing-and-exporting) to move them between browsers, machines, or teammates.
 - IndexedDB has generous quotas in modern browsers; you are unlikely to hit them with profile data.

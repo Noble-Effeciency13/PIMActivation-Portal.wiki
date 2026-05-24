@@ -49,7 +49,7 @@ When a role's policy requires a Conditional Access auth context (`acrs` claim), 
 
 ## Activation profiles
 
-Named role sets persisted in browser-local IndexedDB. Per-profile pre-fills for justification, ticket, and duration. Optional tenant scoping for guest scenarios. See [[Activation Profiles|Activation-Profiles]].
+Named role sets persisted in browser-local IndexedDB. Per-profile pre-fills for justification, ticket, and duration. Optional tenant scoping for guest scenarios. **JSON import / export** to move profiles between browsers, devices, and teammates (tenant scoping preserved on import). See [[Activation Profiles|Activation-Profiles]].
 
 ## Live expiry countdowns
 

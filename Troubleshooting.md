@@ -142,7 +142,7 @@ The **Justification** field is always shown — whether the policy lists it as r
 
 ### A saved profile is gone after switching browsers or devices
 
-Activation profiles are stored in your browser's **IndexedDB** (database `pimactivation-profiles`). They do not sync across devices, profiles, or browsers. This is by design — the portal has no backend.
+Activation profiles are stored in your browser's **IndexedDB** (database `pimactivation-profiles`). They don't sync automatically — each browser profile, device, or private window starts with its own empty list. To move them, use the **Export** and **Import** buttons in the Profiles modal: Export writes a JSON file (`pim-activation-profiles-YYYY-MM-DD-HHMM.json`) you can re-import on another browser or machine.
 
 ### A profile is missing in one tenant but present in another
 
@@ -157,6 +157,14 @@ In Settings, the **Tenant-scoped activation profiles** option is on by default. 
 ### A role in a profile no longer activates
 
 The role definition or eligibility was removed in Entra. The portal still sends the request and surfaces the error from the server. Edit the profile to remove the stale role.
+
+### Imported profiles show roles as unavailable
+
+Profile role IDs are **tenant-specific**. Importing a profile exported from a different tenant keeps the profile but its roles won't match anything in your current eligible list — you'll see a *"… role(s) are no longer eligible and were skipped"* warning when you try to activate. Either switch to the originating tenant or edit the profile to map it to roles in the current tenant.
+
+### "Import failed: Invalid JSON file or format"
+
+The file you picked isn't a profiles export. **Import** only accepts JSON files produced by **Export** — a top-level array of profile objects with the expected fields. If you've hand-edited the file, check that it still parses as JSON and that each profile has at least `name` and `roles`.
 
 ## UI, settings, and appearance
 
