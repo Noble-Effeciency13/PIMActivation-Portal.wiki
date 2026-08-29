@@ -16,7 +16,7 @@ No. There is no server-side anything. Tokens live in `sessionStorage` and are cl
 
 ### Do you collect telemetry or analytics?
 
-No. The Content Security Policy enforces this — the only network destinations the portal can talk to are `login.microsoftonline.com`, `graph.microsoft.com`, `management.azure.com`, and `cdn.jsdelivr.net` (for the MSAL.js bundle).
+No. The Content Security Policy enforces this — the only network destinations the portal can talk to are `login.microsoftonline.com`, `graph.microsoft.com`, `management.azure.com`.
 
 ## Using the portal
 
