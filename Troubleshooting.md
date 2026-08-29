@@ -239,7 +239,7 @@ For a single-tenant self-hosted deployment the Bicep template injects your tenan
 
 ### CSP violations after customising the portal
 
-The default `staticwebapp.config.json` enforces a strict CSP that allows scripts only from `self` and `cdn.jsdelivr.net`, and connects only to `login.microsoftonline.com`, `graph.microsoft.com`, and `management.azure.com`. If you've added telemetry, custom CDNs, or third-party scripts, extend the CSP accordingly. See [Security and Privacy](Security-and-Privacy.md) for the full header set.
+The default `staticwebapp.config.json` enforces a strict CSP that allows scripts only from `self` and connects only to `login.microsoftonline.com`, `graph.microsoft.com`, and `management.azure.com`. If you've added telemetry, custom CDNs, or third-party scripts, extend the CSP accordingly. See [Security and Privacy](Security-and-Privacy.md) for the full header set.
 
 ## Filing a good bug report
 
