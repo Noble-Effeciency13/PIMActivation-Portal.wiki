@@ -8,7 +8,6 @@ This is the first public release of the PIMActivation Portal. Everything below i
 
 ## Mid-term
 
-- **Subresource Integrity for the MSAL.js bundle.** Pin the integrity hash of the `cdn.jsdelivr.net` MSAL bundle to defend against CDN tampering.
 - **Keyboard-only navigation polish.** Ensure every action is reachable without a pointing device and that focus rings are obvious in all themes.
 - **Localization scaffolding.** Externalize UI strings so translations become possible without a refactor.
 
