@@ -63,7 +63,7 @@ If your tenant requires admin consent, an admin needs to pre-consent the dev app
 
 ## CSP relaxations to avoid in production
 
-Local development sometimes tempts you to loosen the CSP — for example, to load a hot-reload script or an inline debug stylesheet. The Static Web App config (`Portal/staticwebapp.config.json`) ships with the production CSP. **Do not commit relaxed values.** If you need to test a new origin (e.g. a different MSAL CDN), update the production CSP intentionally and call it out in your PR description.
+Local development sometimes tempts you to loosen the CSP — for example, to load a hot-reload script or an inline debug stylesheet. The Static Web App config (`Portal/staticwebapp.config.json`) ships with the production CSP. **Do not commit relaxed values.** If you need to test a new origin, update the production CSP intentionally and call it out in your PR description.
 
 ## Pre-PR checks
 
