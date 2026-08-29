@@ -25,7 +25,7 @@ There is **no other arrow**. No telemetry, no analytics, no third-party APIs. Th
 
 ```text
 default-src 'self';
-script-src  'self' https://cdn.jsdelivr.net;
+script-src  'self';
 connect-src 'self' https://login.microsoftonline.com
                    https://graph.microsoft.com
                    https://management.azure.com;
@@ -37,7 +37,7 @@ upgrade-insecure-requests
 
 What this gives you:
 
-- **No inline scripts and no `eval`.** Any `<script>` must come from the same origin (or, for MSAL.js, from `cdn.jsdelivr.net`).
+- **No inline scripts and no `eval`.** Any `<script>` must come from the same origin.
 - **No unauthorized network destinations.** A bug or compromise that tries to exfiltrate data to an attacker-controlled host is blocked by the browser at the CSP layer.
 - **No clickjacking.** `frame-ancestors 'none'` and `X-Frame-Options: DENY` prevent the portal from being embedded.
 - **HTTPS upgrade.** Mixed-content requests are upgraded.
@@ -57,7 +57,7 @@ What this gives you:
 
 ## Authentication
 
-- **MSAL.js v5** (loaded from the only allowed third-party origin, `cdn.jsdelivr.net`).
+- **MSAL.js v5**.
 - **Authorization code flow with PKCE.** No implicit grant.
 - **Redirect flow** for sign-in and sign-out (not popup) — survives strict popup blockers and works on mobile.
 - **Token cache:** `sessionStorage` only. Tokens disappear when the tab closes. There is no refresh-token persistence.
@@ -90,10 +90,9 @@ For role policies that require an auth context proactively, the same flow runs *
 | Threat | Mitigation |
 |---|---|
 | Server breach exfiltrating tokens | No server. Tokens never reach a server we run. |
-| XSS in the portal stealing tokens | Strict CSP forbids inline / unsafe scripts and limits script origins to `self` and a single CDN. No `eval`. Tokens live in `sessionStorage` and are scoped to the tab. |
+| XSS in the portal stealing tokens | Strict CSP forbids inline / unsafe scripts and limits script origins to `self`. No `eval`. Tokens live in `sessionStorage` and are scoped to the tab. |
 | Network exfiltration | CSP `connect-src` allow-list blocks any network destination other than Microsoft auth, Graph, and ARM. |
 | Clickjacking | `frame-ancestors 'none'` and `X-Frame-Options: DENY`. |
-| Subdomain takeover of the CDN | MSAL.js is loaded over HTTPS from `cdn.jsdelivr.net`. SRI pinning is on the roadmap. If that origin were compromised, the CSP still prevents it from talking to anywhere except Microsoft endpoints. |
 | Stolen browser session | An attacker with full access to your browser session is already inside your trust boundary. Use OS-level protections (lock screen, FIDO2) and browser profile separation. |
 | Compromised app registration (self-hosted) | Use single-tenant registrations for self-hosted deployments and review the redirect URIs and consented scopes regularly. The portal does not require any client secret. |
 
@@ -108,4 +107,3 @@ The portal stores no personal data outside your browser. It does not send any da
 - `login.microsoftonline.com` (Microsoft authentication)
 - `graph.microsoft.com` (Microsoft Graph)
 - `management.azure.com` (Azure Resource Manager)
-- `cdn.jsdelivr.net` (MSAL.js bundle, no API surface, no observation)
