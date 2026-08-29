@@ -13,6 +13,7 @@ Portal/
 │   ├── policy-cache.js        # 30-minute in-memory policy cache
 │   ├── profiles.js            # IndexedDB profile manager
 │   ├── roles.js               # Progressive rendering and expiry timers
+│   ├── lib/                   # Locally vendored MSAL
 │   └── api/
 │       ├── arm-client.js      # ARM activate / deactivate
 │       ├── batch-client.js    # Bulk engine (Graph $batch + ARM concurrency)
@@ -25,7 +26,7 @@ No bundler, no framework — vanilla JavaScript loaded as `<script>` tags from `
 
 ## Boot sequence
 
-1. `index.html` loads MSAL.js v5 from `cdn.jsdelivr.net` (the only allowed third-party origin under the CSP), then loads `msal-config.js`, the API clients, and finally `app.js`.
+1. `index.html` loads MSAL.js v5 from js/lib, then loads `msal-config.js`, the API clients, and finally `app.js`.
 2. `app.js` constructs an MSAL `PublicClientApplication` from `window.msalConfig`, processes any pending redirect response, and either renders the signed-in shell or shows the sign-in CTA.
 3. On sign-in, the portal acquires tokens for Graph and ARM scopes (defined in `msal-config.js`) silently and starts fetching roles in parallel.
 
