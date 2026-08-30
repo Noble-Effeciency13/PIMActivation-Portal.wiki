@@ -15,6 +15,7 @@
 
 - [[Self-Hosted Deployment|Self-Hosted-Deployment]]
 - [[App Registration Setup|App-Registration-Setup]]
+/Design-Customization
 - [[Permissions Reference|Permissions-Reference]]
 - [[Security and Privacy|Security-and-Privacy]]
 
