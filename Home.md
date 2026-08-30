@@ -18,7 +18,7 @@ Welcome to the PIMActivation Portal wiki — the long-form companion to the [REA
 
 - [[Self-Hosted Deployment|Self-Hosted-Deployment]] — full Bicep / ARM walkthrough
 - [[App Registration Setup|App-Registration-Setup]] — manual Entra app registration, redirect URIs, API permissions
-- [[Corporate Branding & Theme Customization|Corporate-Branding-&-Theme-Customization]] — customize the theme and add corporate branding
+- [[Design Customization|Design-Customization]] — customize the theme and add corporate branding
 - [[Permissions Reference|Permissions-Reference]] — every delegated scope, its purpose, and the minimum role needed to consent
 - [[Security and Privacy|Security-and-Privacy]] — CSP, headers, threat model, claims handling
 
