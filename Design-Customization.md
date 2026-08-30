@@ -1,5 +1,10 @@
 The self-hosted PIMActivation Portal includes runtime corporate branding capabilities. You can customize the portal with your company's logo, browser favicons, corporate color schemes (with Dark, Light, and High Contrast mode overrides), and custom enterprise navigation links in the header.
 
+
+Example:
+
+<img width="1159" height="367" alt="image" src="https://github.com/user-attachments/assets/db25634b-9551-4bb9-8820-e84d4f02357e" />
+
 ---
 
 ## 1. Overview & Architecture
