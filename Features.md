@@ -82,6 +82,8 @@ The Settings modal exposes feature flags persisted to `localStorage`:
 - Show already-active roles in the eligible table
 - Tenant-scoped profiles
 - UI toggles (theme switcher in header, show inactive policies, persisted section state)
+- Eligible table column customization
+- Settings Export & Import
 
 ## Installable as a PWA
 
