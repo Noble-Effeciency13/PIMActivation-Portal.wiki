@@ -63,6 +63,8 @@ You will be prompted for the parameters below.
 | `adminConsentUrl` | Tenant-wide admin consent URL for the app registration. |
 | `sourceArchiveCache` | The customer-owned blob that holds the cached source archive. |
 | `nextStep` | A reminder to verify redirect URIs and grant admin consent if needed. |
+| `nextStep` | A reminder to verify redirect URIs and grant admin consent if needed. |
+| `brandingStorageAccountName` | The customer-owned storage account hosting the `branding` container. |
 
 ## After the first deployment
 
@@ -76,6 +78,16 @@ You will be prompted for the parameters below.
 The deployment script uses a fresh resource name on each run (driven by `deploymentScriptRunId`), which sidesteps the Azure Files sharing violations that can otherwise block retries. Reruns therefore pick up the newest commit on `portalSourceBranch` automatically.
 
 If the GitHub branch download fails and `portalSourceArchiveUrl` was not supplied, the script falls back to the cached source archive in the customer-owned storage account.
+
+## Custom Corporate Branding in Self-Hosted Deployments
+
+The template automatically creates a private blob container named `branding` inside the deployment storage account (`brandingStorageAccountName`).
+
+1. Upload your custom `config.json`, logos, and favicons into the `branding` container.
+2. The initial deployment automatically uploads `branding.schema.json` and `config.sample.json` into this container as reference files.
+3. Every deployment or rerun synchronizes all files in the `branding` container directly into the web application under `/branding/`.
+
+For complete details on configuring custom palettes, dark/light logos, and navigation links, see the [Corporate Branding Guide](Corporate-Branding-Guide).
 
 ## Deploying from a private fork
 
